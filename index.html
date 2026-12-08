@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CWF 2027</title>
+<meta name="claude:search" content="Bilingual website for the Columbia SIPA China and the World Forum 2027 (CWF 2027). Visitors read about the forum and this year's theme, browse past speakers with filters by year, region and panel, and see how to sponsor or partner. Navy, burgundy and cream design with a two-circle hero drawing; a conference or student forum site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+/* VOICE: formal, warm, student-led academic forum; bilingual CN/EN.
+   IDEA: a forum programme booklet: two worlds and the space between them.
+   PICTURE: two large overlapping circles (China / the World) with people gathered in the lens between.
+   COLOUR and TYPE: navy #1B2D4F dominant, cream #F4EFE5 ground, burgundy #781D35 accent, taupe #C7B9AC support; Noto Serif SC titles, Noto Sans SC body.
+   LAYOUT: sticky top nav, hash-routed pages (home, about, speakers, support), full-width bands, footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F4EFE5,#0F1A2E);--paper:light-dark(#FAF7EF,#16233B);--ink:light-dark(#1B2D4F,#F4EFE5);
+--soft:light-dark(#4B5A72,#C7CDD8);--line:light-dark(#C7B9AC,#33425E);--acc:light-dark(#781D35,#E0889C);
+--navy:#1B2D4F;--wine:#781D35;--cream:#F4EFE5;--taupe:#C7B9AC}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif SC","Songti SC",serif;line-height:1.15;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--acc)}
+html.en .zh,html:not(.en) .en{display:none!important}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.alt{background:var(--paper)}
+.dark{background:var(--navy);color:var(--cream)}.dark a{color:#F2C6D0}.dark p{color:#DDE2EA}
+html{scroll-padding-top:72px}
+/* nav */
+header{position:sticky;top:0;z-index:10;background:var(--navy);color:var(--cream)}
+.nav{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{font:700 20px "Noto Serif SC",serif;color:var(--cream);text-decoration:none;margin-right:auto;letter-spacing:.02em}
+.logo b{color:#E9A9B7;font-weight:700}
+.nav nav{display:flex;flex-wrap:wrap;gap:2px}
+.nav nav a{color:var(--cream);text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px}
+.nav nav a[aria-current]{background:rgba(244,239,229,.14)}
+.nav nav a:hover{background:rgba(244,239,229,.08)}
+.lang{border:1px solid rgba(244,239,229,.5);background:none;color:var(--cream);border-radius:20px;padding:8px 14px;min-height:40px;font:500 14px inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #E9A9B7;outline-offset:2px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.kicker{color:var(--acc);font-weight:700;margin-bottom:10px;font-size:15px}
+.hero .sub{font:600 clamp(18px,2vw,22px)/1.4 "Noto Serif SC",serif;color:var(--soft);margin-bottom:24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:700;border:2px solid var(--wine)}
+.btn.p{background:var(--wine);color:#fff}.btn.s{color:var(--acc)}
+.dark .btn.s{color:var(--cream);border-color:var(--cream)}
+.art{width:100%;max-width:560px;justify-self:center;aspect-ratio:1/0.86}
+.art svg{width:100%;height:100%;display:block}
+@media(prefers-reduced-motion:no-preference){.dot{animation:drift 6s ease-in-out infinite alternate}.dot:nth-child(2n){animation-duration:8s}}
+@keyframes drift{to{transform:translate(4px,-6px)}}
+/* sections */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,64px)}
+.more{font-weight:700;text-decoration:none}
+.theme-t{font:700 clamp(24px,3vw,34px)/1.3 "Noto Serif SC",serif;margin-bottom:6px}
+.theme-e{font:600 18px/1.4 "Noto Serif SC",serif;color:#E9A9B7;margin-bottom:24px}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.pc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:26px 24px}
+.alt .pc{background:var(--bg)}
+.pc svg{width:56px;height:56px;margin-bottom:14px}
+.pc p{color:var(--soft);font-size:15px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:24px}
+.sp{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.alt .sp{background:var(--bg)}
+.sp .nm{font:700 19px "Noto Serif SC",serif;display:flex;justify-content:space-between;gap:8px}
+.sp .star{color:var(--acc);font-size:13px;font-weight:700;white-space:nowrap}
+.sp .tt{font-size:14px;color:var(--soft);line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.sp.open .tt{-webkit-line-clamp:unset}
+.sp .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.chip{font-size:13px;border-radius:20px;padding:2px 10px;background:light-dark(#E9E1D4,#24324D);color:var(--ink)}
+.chip.ev{background:var(--navy);color:var(--cream)}
+.sp .row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.sp .row button{background:none;border:0;color:var(--soft);font:inherit;cursor:pointer;padding:6px 0;min-height:32px}
+.sp .row a{font-weight:700;text-decoration:none}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin:24px 0}
+.lg{aspect-ratio:2/1;border:1.5px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--soft);font-size:14px;background:var(--paper)}
+.note{font-size:13px;color:var(--soft)}
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:20px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--soft);flex:1 1 160px}
+.filters select,.filters input{font:16px inherit;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.count{font-size:14px;color:var(--soft);margin-top:14px}
+/* support */
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:24px}
+.tier{border:1px solid var(--line);border-radius:10px;padding:24px;background:var(--paper)}
+.tier .amt{font:700 24px "Noto Serif SC",serif;color:var(--acc);margin:6px 0 10px}
+.tier ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}
+.ph{display:inline-block;font-size:12px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:middle}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:20px}
+.why h3{color:var(--acc)}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+footer{background:#0F1A2E;color:#C7CDD8;padding:40px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between}
+footer a{color:#F4EFE5}footer b{color:#F4EFE5;font:700 18px "Noto Serif SC",serif}
+.page{display:none}.page.on{display:block}
+@media(max-width:860px){.cards3{grid-template-columns:minmax(0,1fr)}.split,.contact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.art{max-width:420px}.nav nav a{padding:8px 9px;font-size:14px}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <a class="logo" href="#home">CWF <b>2027</b></a>
+  <nav id="menu">
+    <a href="#home"><span class="zh">首页</span><span class="en">Home</span></a>
+    <a href="#about"><span class="zh">关于我们</span><span class="en">About</span></a>
+    <a href="#speakers"><span class="zh">往届嘉宾</span><span class="en">Past Speakers</span></a>
+    <a href="#support"><span class="zh">如何资助</span><span class="en">Support Us</span></a>
+  </nav>
+  <button class="lang" id="lang" type="button" aria-label="Switch language"><span class="zh">EN</span><span class="en">中文</span></button>
+</div></header>
+
+<main>
+<!-- ============ HOME ============ -->
+<div class="page" id="p-home">
+  <section class="band"><div class="wrap hero">
+    <div>
+      <div class="kicker"><span class="zh">哥伦比亚大学国际与公共事务学院 · 中国与世界论坛</span><span class="en">Columbia SIPA · China and the World Forum</span></div>
+      <h1><span class="zh">中国、世界与身处其间的我们</span><span class="en">China, the World, and Those in Between</span></h1>
+      <p class="sub"><span class="zh">重构新一代青年的时代定位</span><span class="en">Rethinking Our Place as the Global Generation</span></p>
+      <div class="btns">
+        <a class="btn p" href="#about"><span class="zh">了解论坛</span><span class="en">About the Forum</span></a>
+        <a class="btn s" href="#support"><span class="zh">成为合作伙伴</span><span class="en">Become a Partner</span></a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true"><svg viewBox="0 0 560 480">
+      <defs>
+        <radialGradient id="gA" cx=".35" cy=".35"><stop offset="0" stop-color="#2C4470"/><stop offset="1" stop-color="#1B2D4F"/></radialGradient>
+        <radialGradient id="gB" cx=".65" cy=".35"><stop offset="0" stop-color="#9A2C49"/><stop offset="1" stop-color="#781D35"/></radialGradient>
+        <clipPath id="cA"><circle cx="205" cy="230" r="170"/></clipPath>
+      </defs>
+      <ellipse cx="280" cy="440" rx="230" ry="18" fill="#1B2D4F" opacity=".12"/>
+      <circle cx="205" cy="230" r="170" fill="url(#gA)"/>
+      <circle cx="355" cy="230" r="170" fill="url(#gB)"/>
+      <circle cx="355" cy="230" r="170" fill="#F4EFE5" clip-path="url(#cA)"/>
+      <g fill="none" stroke="#F4EFE5" stroke-opacity=".22" stroke-width="1.2">
+        <ellipse cx="205" cy="230" rx="70" ry="170"/><ellipse cx="205" cy="230" rx="130" ry="170"/><path d="M35 230h170M60 150h120M60 310h120"/>
+        <ellipse cx="355" cy="230" rx="70" ry="170"/><ellipse cx="355" cy="230" rx="130" ry="170"/><path d="M355 230h170M380 150h120M380 310h120"/>
+      </g>
+      <circle cx="205" cy="230" r="170" fill="none" stroke="#C7B9AC" stroke-width="2"/>
+      <circle cx="355" cy="230" r="170" fill="none" stroke="#C7B9AC" stroke-width="2"/>
+      <g id="ppl"></g>
+      <text x="120" y="236" fill="#F4EFE5" font-family="Noto Serif SC,serif" font-size="26" font-weight="700" text-anchor="middle">中国</text>
+      <text x="120" y="262" fill="#C7B9AC" font-family="Noto Sans SC,sans-serif" font-size="14" text-anchor="middle">China</text>
+      <text x="442" y="236" fill="#F4EFE5" font-family="Noto Serif SC,serif" font-size="26" font-weight="700" text-anchor="middle">世界</text>
+      <text x="442" y="262" fill="#E9C9D0" font-family="Noto Sans SC,sans-serif" font-size="14" text-anchor="middle">The World</text>
+      <text x="280" y="138" fill="#781D35" font-family="Noto Serif SC,serif" font-size="18" font-weight="700" text-anchor="middle">我们</text>
+      <text x="280" y="356" fill="#1B2D4F" font-family="Noto Sans SC,sans-serif" font-size="12" text-anchor="middle">Those in Between</text>
+    </svg></div>
+  </div></section>
+
+  <section class="band alt"><div class="wrap split">
+    <h2><span class="zh">论坛简介</span><span class="en">About the Forum</span></h2>
+    <div>
+      <p class="zh">哥伦比亚大学国际与公共事务学院中国与世界论坛（Columbia SIPA China and the World Forum）是一个由 SIPA 中国学生发起的，以新一代青年为核心的跨代际、跨文化、跨领域的对话平台。我们依托 SIPA 在国际事务与公共政策领域的积淀和纽约独特的全球区位，建立有效的双向沟通，为中国与世界之间更加多元、理性、富有建设性的交流贡献青年力量。</p>
+      <p class="en">The Columbia SIPA China and the World Forum (CWF) is a platform for dialogue across generations, cultures, and disciplines, founded by Chinese students at Columbia SIPA. Carrying forward the vision of the Forum's founders, we draw on SIPA's expertise in international affairs and public policy and New York's unique position as a global crossroads to move beyond the conventional model of one-way sharing and bring the perspectives and insights of a new generation to a more diverse, informed, and constructive dialogue between China and the world.</p>
+      <a class="more" href="#about"><span class="zh">了解更多 →</span><span class="en">Learn more →</span></a>
+    </div>
+  </div></section>
+
+  <section class="band dark"><div class="wrap">
+    <div class="kicker" style="color:#E9A9B7"><span class="zh">今年主题 · CWF 2027</span><span class="en">This Year's Theme · CWF 2027</span></div>
+    <div class="theme-t">中国、世界与身处其间的我们：重构新一代青年的时代定位</div>
+    <div class="theme-e">China, the World, and Those in Between: Rethinking Our Place as the Global Generation</div>
+    <p class="zh">我们是成长于高速全球化中的一代。过去几十年，中国与世界以前所未有的模式相互塑造：地缘政治竞争正在重塑着国际交流与人才流动的边界；经济增长的不确定性冲击着传统的职业发展路径；人工智能的迅速发展则在重新定义沟通、劳动与价值创造。中国与世界依然紧密相连，但连接的方式与条件正在被改写。这给青年们造就了许多新的机会，也让习以为常的观念、经验与发展路径面临全新的考验。</p>
+    <p class="en">We are a generation raised amid rapid globalization. Over the past decades, China and the world have shaped each other in unprecedented ways: geopolitical competition is redrawing the boundaries of international exchange and talent mobility; economic uncertainty is upending traditional career paths; and the rapid rise of artificial intelligence is redefining communication, work, and value creation. China and the world remain closely connected, but the ways and terms of that connection are being rewritten, opening new opportunities for young people while putting familiar ideas, experiences, and paths to the test.</p>
+    <a class="more" href="#about" style="color:#F2C6D0"><span class="zh">阅读完整主题 →</span><span class="en">Read the full theme →</span></a>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>Panel</h2>
+    <p class="zh">围绕三个维度，展开跨世代、跨领域、跨文化的对话。</p>
+    <p class="en">Three dimensions for dialogue across generations, disciplines, and cultures.</p>
+    <div class="cards3" id="panels"></div>
+  </div></section>
+
+  <section class="band alt"><div class="wrap">
+    <h2><span class="zh">嘉宾</span><span class="en">Speakers</span></h2>
+    <p class="zh">往届论坛精选嘉宾。CWF 2027 嘉宾确定后将在此公布。</p>
+    <p class="en">Notable speakers from past forums. CWF 2027 speakers will be announced here.</p>
+    <div class="grid" id="featured"></div>
+    <p style="margin-top:20px"><a class="more" href="#speakers"><span class="zh">查看全部往届嘉宾 →</span><span class="en">See all past speakers →</span></a></p>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2><span class="zh">合作伙伴</span><span class="en">Partners</span></h2>
+    <div class="logos" id="logos"></div>
+    <p class="note"><span class="zh">合作伙伴 logo 为占位图，待补充素材。</span><span class="en">Partner logos are placeholders.</span></p>
+    <a class="btn p" href="#support"><span class="zh">成为合作伙伴</span><span class="en">Become a Partner</span></a>
+  </div></section>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<div class="page" id="p-about">
+  <section class="band"><div class="wrap split">
+    <div><div class="kicker">About Us</div><h1><span class="zh">关于 CWF</span><span class="en">About CWF</span></h1></div>
+    <div>
+      <div class="zh">
+        <p>哥伦比亚大学国际与公共事务学院中国与世界论坛（Columbia SIPA China and the World Forum, 简称CWF）是一个由SIPA 中国学生发起并主导的跨界对话平台。我们依托 SIPA 在国际事务与公共政策领域的积淀和纽约独特的全球区位，致力于搭建哥大及大纽约地区中国青年与世界各地学者、行业领袖和各界代表之间的对话桥梁。</p>
+        <p>我们相信，真正有意义的交流，不仅在于知识与经验的传递，更在于不同世代之间的相互启发。CWF希望打破单向的经验分享模式，建立一个以新一代青年主导的跨代际、跨文化、跨领域的对话平台，为中国与世界之间更加多元、理性、富有建设性的交流贡献青年力量。</p>
+      </div>
+      <div class="en">
+        <p>The Columbia SIPA China and the World Forum (CWF) is a platform for cross-sector dialogue, founded and led by Chinese students at Columbia SIPA. Carrying forward the vision of the forum's founders, we draw on SIPA's expertise in international affairs and public policy, and on New York's position as a global crossroads. We connect Chinese youth at Columbia and across Greater New York with scholars, industry leaders, and young voices from around the world.</p>
+        <p>We believe that meaningful dialogue goes beyond the transfer of knowledge and experience; it is about the inspiration that arises when generations learn from one another. CWF seeks to move beyond the conventional model of one-way sharing by creating a space where young people are active contributors to conversations across generations, cultures, and disciplines. Through this platform, we aspire to bring the perspectives and insights of a new generation to a more diverse, informed, and constructive dialogue between China and the world.</p>
+      </div>
+    </div>
+  </div></section>
+  <section class="band dark"><div class="wrap">
+    <div class="kicker" style="color:#E9A9B7">About CWF2027</div>
+    <div class="theme-t">中国、世界与身处其间的我们：重构新一代青年的时代定位</div>
+    <div class="theme-e">China, the World, and Those in Between: Rethinking Our Place as the Global Generation</div>
+    <div class="zh">
+      <p>我们是成长于高速全球化中的一代。过去几十年，中国与世界以前所未有的模式相互塑造：地缘政治竞争正在重塑着国际交流与人才流动的边界；经济增长的不确定性冲击着传统的职业发展路径；人工智能的迅速发展则在重新定义沟通、劳动与价值创造。中国与世界依然紧密相连，但连接的方式与条件正在被改写。这给青年们造就了许多新的机会，也让习以为常的观念、经验与发展路径面临全新的考验。</p>
+      <p>2027哥大国际与公共事务学院中国与世界论坛将以新一代青年的视角作为出发点，围绕地缘政治机遇、新时代的沟通与叙事、经济与价值创造三个纬度，展开跨世代，跨领域，跨文化的对话。希望在前辈的经验与新一代的洞察之间建立有效的双向交流，共同思考青年如何在当今的全球化社会中立足，并参与续写中国与世界的未来。</p>
+    </div>
+    <div class="en">
+      <p>We are a generation raised amid rapid globalization. Over the past decades, China and the world have shaped each other in unprecedented ways: geopolitical competition is redrawing the boundaries of international exchange and talent mobility; economic uncertainty is upending traditional career paths; and the rapid rise of artificial intelligence is redefining communication, work, and value creation. China and the world remain closely connected, but the ways and terms of that connection are being rewritten, opening new opportunities for young people while putting familiar ideas, experiences, and paths to the test.</p>
+      <p>Taking the perspective of a new generation as its starting point, the 2027 Columbia SIPA China and the World Forum will host dialogue across generations, disciplines, and cultures around three dimensions: geopolitical opportunities, communication and narrative in a new era, and economy and value creation. We hope to build genuine two-way exchange between the experience of those who came before and the insights of a new generation, and to think together about how young people can find their footing in today's globalized society and help write the next chapter of China and the world.</p>
+    </div>
+    <div class="cards3" id="panels2"></div>
+  </div></section>
+</div>
+
+<!-- ============ SPEAKERS ============ -->
+<div class="page" id="p-speakers">
+  <section class="band"><div class="wrap">
+    <div class="kicker">Past Speakers</div>
+    <h1><span class="zh">往届嘉宾</span><span class="en">Past Speakers</span></h1>
+    <p class="zh">2019、2021 年 CWF 及 2025 HKS China Forum 的演讲嘉宾与主持人。头衔为嘉宾出席时或最新公开信息。</p>
+    <p class="en">Speakers and moderators from CWF 2019, CWF 2021 and the 2025 HKS China Forum. Titles are listed in Chinese for now.</p>
+    <h2 style="margin-top:28px;font-size:24px"><span class="zh">精选嘉宾</span><span class="en">Notable Speakers</span></h2>
+    <div class="grid" id="notable"></div>
+  </div></section>
+  <section class="band alt"><div class="wrap">
+    <h2 style="font-size:24px"><span class="zh">全部嘉宾</span><span class="en">All Speakers</span></h2>
+    <div class="filters">
+      <label><span class="zh">届次</span><span class="en">Year</span><select id="fEv"></select></label>
+      <label><span class="zh">地区</span><span class="en">Region</span><select id="fRg"></select></label>
+      <label><span class="zh">议题 / 环节</span><span class="en">Panel</span><select id="fPn"></select></label>
+      <label><span class="zh">搜索</span><span class="en">Search</span><input id="fQ" type="search" placeholder="姓名 / 机构 · Name"></label>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="grid" id="all"></div>
+  </div></section>
+</div>
+
+<!-- ============ SUPPORT ============ -->
+<div class="page" id="p-support">
+  <section class="band"><div class="wrap">
+    <div class="kicker">Support Us</div>
+    <h1><span class="zh">如何资助</span><span class="en">Support CWF 2027</span></h1>
+    <p class="zh">CWF 由 SIPA 中国学生发起并主导。你的支持将帮助我们把来自中国与世界各地的学者、行业领袖和青年带到同一场对话中。</p>
+    <p class="en">CWF is founded and led by Chinese students at Columbia SIPA. Your support helps us bring scholars, industry leaders, and young voices from China and around the world into the same conversation.</p>
+    <div class="why">
+      <div><h3><span class="zh">对话平台</span><span class="en">A platform for dialogue</span></h3><p class="zh">跨代际、跨文化、跨领域的双向交流，而非单向的经验分享。</p><p class="en">Two-way exchange across generations, cultures, and disciplines, not one-way sharing.</p></div>
+      <div><h3><span class="zh">SIPA 与纽约</span><span class="en">SIPA and New York</span></h3><p class="zh">依托 SIPA 在国际事务与公共政策领域的积淀和纽约的全球区位。</p><p class="en">Built on SIPA's expertise in international affairs and public policy and New York's global position.</p></div>
+      <div><h3><span class="zh">往届嘉宾</span><span class="en">Past speakers</span></h3><p class="zh"><span id="nSp">60+</span> 位往届嘉宾来自学界、政策界、金融、科技与媒体。<a href="#speakers">查看名单</a></p><p class="en"><span id="nSp2">60+</span> past speakers from academia, policy, finance, technology and media. <a href="#speakers">See the list</a></p></div>
+    </div>
+  </div></section>
+  <section class="band alt"><div class="wrap">
+    <h2><span class="zh">赞助档位</span><span class="en">Sponsorship tiers</span><span class="ph"><span class="zh">待定</span><span class="en">TBD</span></span></h2>
+    <p class="note"><span class="zh">档位名称、金额与权益均为占位，待团队确认后替换。</span><span class="en">Tier names, amounts and benefits are placeholders pending confirmation.</span></p>
+    <div class="tiers" id="tiers"></div>
+  </div></section>
+  <section class="band dark"><div class="wrap contact">
+    <div><h2><span class="zh">联系我们</span><span class="en">Get in touch</span></h2>
+      <p class="zh">有意赞助或合作，欢迎联系论坛团队，我们会发送完整的赞助方案。</p>
+      <p class="en">Interested in sponsoring or partnering? Contact the forum team and we will send our full sponsorship deck.</p></div>
+    <div><p><span class="zh">邮箱：</span><span class="en">Email: </span><b>待补充</b><span class="ph" style="color:#F2C6D0;border-color:#F2C6D0">TBD</span></p>
+      <p><span class="zh">公众号：</span><span class="en">WeChat: </span><b>待补充</b><span class="ph" style="color:#F2C6D0;border-color:#F2C6D0">TBD</span></p></div>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <div><b>CWF 2027</b><br>Columbia SIPA China and the World Forum<br><span class="zh">哥伦比亚大学国际与公共事务学院中国与世界论坛</span></div>
+  <div><span class="zh">联系邮箱：待补充 · 公众号：待补充</span><span class="en">Email: TBD · WeChat: TBD</span><br><a href="https://www.sipa.columbia.edu/">Columbia SIPA</a></div>
+</div></footer>
+
+<script>
+{
+const PANELS=[
+ {zh:"地缘政治机遇",en:"Geopolitical Opportunities",dzh:"地缘政治竞争正在重塑国际交流与人才流动的边界。",den:"Geopolitical competition is redrawing the boundaries of international exchange and talent mobility.",ic:'<circle cx="28" cy="28" r="20" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M8 28h40M28 8c-8 7-8 33 0 40M28 8c8 7 8 33 0 40" fill="none" stroke="currentColor" stroke-width="2"/>'},
+ {zh:"新时代的沟通与叙事",en:"Communication and Narrative in a New Era",dzh:"人工智能的迅速发展正在重新定义沟通。",den:"The rapid rise of AI is redefining how we communicate.",ic:'<path d="M8 12h28v20H20l-8 7v-7H8z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M40 22h8v18h-4v6l-7-6H24v-4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>'},
+ {zh:"经济与价值创造",en:"Economy and Value Creation",dzh:"经济增长的不确定性冲击着传统的职业发展路径。",den:"Economic uncertainty is upending traditional career paths.",ic:'<path d="M8 46h40" stroke="currentColor" stroke-width="2.5"/><rect x="12" y="30" width="7" height="16" fill="currentColor" opacity=".45"/><rect x="25" y="20" width="7" height="26" fill="currentColor" opacity=".7"/><rect x="38" y="10" width="7" height="36" fill="currentColor"/>'}
+];
+const TIERS=[
+ {zh:"冠名合作伙伴",en:"Title Partner",b:[["论坛联合冠名","Co-branding of the forum"],["主旨环节致辞机会","Remarks at a keynote session"],["全渠道 logo 展示","Logo on all channels"]]},
+ {zh:"金牌赞助",en:"Gold Sponsor",b:[["Panel 环节冠名","Panel naming"],["现场展位","On-site booth"],["官网与物料 logo","Logo on website and materials"]]},
+ {zh:"银牌赞助",en:"Silver Sponsor",b:[["官网与物料 logo","Logo on website and materials"],["公众号鸣谢","WeChat acknowledgement"]]},
+ {zh:"支持伙伴",en:"Supporting Partner",b:[["官网鸣谢","Website acknowledgement"],["论坛入场名额","Forum passes"]]}
+];
+const RG={"纽约":"New York","国内":"China","北美其他地区":"Other North America","暂不确定":"TBD"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let SP=[],EN=false;
+
+function parseCSV(t){const rows=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c=='"')q=true;else if(c==','){r.push(f);f=""}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);f="";if(r.some(x=>x!==""))rows.push(r);r=[]}else f+=c}
+ if(f!==""||r.length){r.push(f);rows.push(r)}const h=rows.shift();return rows.map(x=>Object.fromEntries(h.map((k,i)=>[k.trim(),(x[i]||"").trim()])))}
+
+const pc=p=>`<div class="pc"><svg viewBox="0 0 56 56" style="color:var(--acc)">${p.ic}</svg><h3>${EN?p.en:p.zh}</h3><p>${EN?p.den:p.dzh}</p></div>`;
+const card=s=>`<article class="sp"><div class="nm"><span>${esc(s.name)}</span>${s.notable?`<span class="star">★ ${EN?"Notable":"精选"}</span>`:""}</div>
+ <div class="tt">${esc(s.title)}</div>
+ <div class="meta"><span class="chip ev">${esc(s.event)}</span><span class="chip">${esc(s.panel)}</span></div>
+ <div class="row"><button type="button" class="tg">${EN?"More":"展开"}</button>${s.bio?`<a href="${esc(s.bio)}" target="_blank" rel="noopener">${EN?"Bio ↗":"简介 ↗"}</a>`:`<span class="note">${EN?"No bio link":"暂无链接"}</span>`}</div></article>`;
+
+function opts(el,vals,allLabel,map){const cur=el.value;el.innerHTML=`<option value="">${allLabel}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(map?(EN?(map[v]||v):v):v)}</option>`).join("");el.value=cur}
+function render(){
+ $("#panels").innerHTML=$("#panels2").innerHTML=PANELS.map(pc).join("");
+ $("#logos").innerHTML=Array.from({length:6},(_,i)=>`<div class="lg">${EN?"Partner logo":"合作伙伴 Logo"} ${i+1}</div>`).join("");
+ $("#tiers").innerHTML=TIERS.map(t=>`<div class="tier"><h3>${EN?t.en:t.zh}</h3><div class="amt">${EN?"Amount TBD":"金额待定"}</div><ul>${t.b.map(b=>`<li>${EN?b[1]:b[0]}</li>`).join("")}</ul></div>`).join("");
+ const nb=SP.filter(s=>s.notable);
+ $("#featured").innerHTML=nb.slice(0,8).map(card).join("");
+ $("#notable").innerHTML=nb.map(card).join("");
+ const uniq=k=>[...new Set(SP.map(s=>s[k]).filter(Boolean))];
+ opts($("#fEv"),uniq("event"),EN?"All years":"全部届次");
+ opts($("#fRg"),uniq("region"),EN?"All regions":"全部地区",RG);
+ opts($("#fPn"),uniq("panel"),EN?"All panels":"全部议题");
+ $("#nSp").textContent=$("#nSp2").textContent=SP.length||"60+";
+ filter();
+}
+function filter(){
+ const ev=$("#fEv").value,rg=$("#fRg").value,pn=$("#fPn").value,q=$("#fQ").value.trim().toLowerCase();
+ const L=SP.filter(s=>(!ev||s.event==ev)&&(!rg||s.region==rg)&&(!pn||s.panel==pn)&&(!q||(s.name+s.title+s.panel).toLowerCase().includes(q)));
+ $("#all").innerHTML=L.map(card).join("")||`<p class="note">${EN?"No speakers match.":"没有符合条件的嘉宾。"}</p>`;
+ $("#count").textContent=EN?`${L.length} of ${SP.length} speakers`:`共 ${SP.length} 位，显示 ${L.length} 位`;
+}
+function setLang(en){EN=en;document.documentElement.classList.toggle("en",en);document.documentElement.lang=en?"en":"zh-CN";
+ try{localStorage.setItem("cwf-lang",en?"en":"zh")}catch(e){}render()}
+function route(){const id=(location.hash||"#home").slice(1);const pg=document.getElementById("p-"+id)?id:"home";
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id=="p-"+pg));
+ document.querySelectorAll("#menu a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")=="#"+pg));
+ window.scrollTo(0,0)}
+
+$("#lang").addEventListener("click",()=>setLang(!EN));
+["#fEv","#fRg","#fPn"].forEach(s=>$(s).addEventListener("change",filter));
+$("#fQ").addEventListener("input",filter);
+document.addEventListener("click",e=>{const b=e.target.closest(".tg");if(!b)return;const c=b.closest(".sp");c.classList.toggle("open");b.textContent=c.classList.contains("open")?(EN?"Less":"收起"):(EN?"More":"展开")});
+window.addEventListener("hashchange",route);
+
+// people in the lens
+const ppl=[[262,170],[298,178],[280,205],[250,222],[312,214],[268,248],[298,250],[255,282],[305,286],[280,312],[282,276],[240,256],[320,246]];
+document.getElementById("ppl").innerHTML=ppl.map(([x,y],i)=>`<g class="dot"><circle cx="${x}" cy="${y}" r="${i%3?6:8}" fill="${i%2?"#781D35":"#1B2D4F"}"/><circle cx="${x-2}" cy="${y-2}" r="2" fill="#fff" opacity=".35"/></g>`).join("");
+
+let saved="zh";try{saved=localStorage.getItem("cwf-lang")||"zh"}catch(e){}
+route();setLang(saved=="en");
+fetch("data/speakers.csv").then(r=>r.text()).then(t=>{SP=parseCSV(t).filter(s=>s.name);render()}).catch(()=>{$("#all").innerHTML='<p class="note">嘉宾数据加载失败 / Could not load speaker data.</p>'});
+}
+</script>
+</body>
+</html>
