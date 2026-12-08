@@ -240,21 +240,20 @@ footer a{color:#F4EFE5}footer b{color:#F4EFE5;font:700 18px "Noto Serif SC",seri
 <div class="page" id="p-speakers">
   <section class="band"><div class="wrap">
     <h1><span class="zh">往届嘉宾</span><span class="en">Past Speakers</span></h1>
-    <p class="zh">2019、2021 年 CWF 及 2025 HKS China Forum 的演讲嘉宾与主持人。头衔为嘉宾出席时或最新公开信息。</p>
-    <p class="en">Speakers and moderators from CWF 2019, CWF 2021 and the 2025 HKS China Forum. Titles are listed in Chinese for now.</p>
+    <p class="zh">历届论坛的演讲嘉宾与主持人。</p>
+    <p class="en">Speakers and moderators from past forums. Titles are listed in Chinese for now.</p>
     <h2 style="margin-top:28px;font-size:24px"><span class="zh">精选嘉宾</span><span class="en">Notable Speakers</span></h2>
     <div class="pg" id="notable"></div>
   </div></section>
   <section class="band alt"><div class="wrap">
     <h2 style="font-size:24px"><span class="zh">全部嘉宾</span><span class="en">All Speakers</span></h2>
     <div class="filters">
-      <label><span class="zh">届次</span><span class="en">Year</span><select id="fEv"></select></label>
       <label><span class="zh">地区</span><span class="en">Region</span><select id="fRg"></select></label>
       <label><span class="zh">议题 / 环节</span><span class="en">Panel</span><select id="fPn"></select></label>
       <label><span class="zh">搜索</span><span class="en">Search</span><input id="fQ" type="search" placeholder="姓名 / 机构 · Name"></label>
     </div>
     <div class="count" id="count"></div>
-    <div class="grid" id="all"></div>
+    <div class="pg" id="all"></div>
   </div></section>
 </div>
 
@@ -322,9 +321,9 @@ const card=s=>`<article class="sp rv"><div class="nm"><span>${esc(s.name)}</span
 
 const ARC='<svg class="arc" viewBox="0 0 54 54" aria-hidden="true"><circle cx="20" cy="27" r="17" fill="none" stroke="#F4EFE5" stroke-width="1.5"/><circle cx="34" cy="27" r="17" fill="none" stroke="#E9A9B7" stroke-width="1.5"/></svg>';
 const pcard=(s,i)=>`<article class="pf rv${i%2?" v":""}" tabindex="0" aria-label="${esc(s.name)}">${s.photo?`<img src="${esc(s.photo)}" alt="" loading="lazy">`:ARC}
- <div class="face"><div class="big">${esc(s.name)}</div><div class="ev">${esc(s.event)}</div></div>
+ <div class="face"><div class="big">${esc(s.name)}</div></div>
  <div class="sh" aria-hidden="true"></div>
- <div class="info"><div class="n">${esc(s.name)}</div><div class="t">${esc(s.title)}</div><div class="pn">${esc(s.panel)}</div>${s.bio?`<a class="ext" href="${esc(s.bio)}" target="_blank" rel="noopener">${EN?"Bio":"简介"}</a>`:""}</div></article>`;
+ <div class="info"><div class="n">${esc(s.name)}</div><div class="t">${esc(s.title)}</div>${s.bio?`<a class="ext" href="${esc(s.bio)}" target="_blank" rel="noopener">${EN?"Bio":"简介"}</a>`:""}</div></article>`;
 const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"}):null;
 function reveal(root){root.querySelectorAll(".rv:not(.in)").forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+"ms";io?io.observe(el):el.classList.add("in")})}
 function opts(el,vals,allLabel,map){const cur=el.value;el.innerHTML=`<option value="">${allLabel}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(map?(EN?(map[v]||v):v):v)}</option>`).join("");el.value=cur}
@@ -337,16 +336,15 @@ function render(){
  $("#notable").innerHTML=nb.map(pcard).join("");
  reveal($("#featured"));reveal($("#notable"));
  const uniq=k=>[...new Set(SP.map(s=>s[k]).filter(Boolean))];
- opts($("#fEv"),uniq("event"),EN?"All years":"全部届次");
- opts($("#fRg"),uniq("region"),EN?"All regions":"全部地区",RG);
+  opts($("#fRg"),uniq("region"),EN?"All regions":"全部地区",RG);
  opts($("#fPn"),uniq("panel"),EN?"All panels":"全部议题");
  $("#nSp").textContent=$("#nSp2").textContent=SP.length||"60+";
  filter();
 }
 function filter(){
- const ev=$("#fEv").value,rg=$("#fRg").value,pn=$("#fPn").value,q=$("#fQ").value.trim().toLowerCase();
+ const ev="",rg=$("#fRg").value,pn=$("#fPn").value,q=$("#fQ").value.trim().toLowerCase();
  const L=SP.filter(s=>(!ev||s.event==ev)&&(!rg||s.region==rg)&&(!pn||s.panel==pn)&&(!q||(s.name+s.title+s.panel).toLowerCase().includes(q)));
- $("#all").innerHTML=L.map(card).join("")||`<p class="note">${EN?"No speakers match.":"没有符合条件的嘉宾。"}</p>`;
+ $("#all").innerHTML=L.map(pcard).join("")||`<p class="note">${EN?"No speakers match.":"没有符合条件的嘉宾。"}</p>`;
  reveal($("#all"));
  $("#count").textContent=EN?`${L.length} of ${SP.length} speakers`:`共 ${SP.length} 位，显示 ${L.length} 位`;
 }
@@ -367,7 +365,7 @@ function globe(){
  .catch(()=>{}).finally(()=>{loading=false})}
 
 $("#lang").addEventListener("click",()=>setLang(!EN));
-["#fEv","#fRg","#fPn"].forEach(s=>$(s).addEventListener("change",filter));
+["#fRg","#fPn"].forEach(s=>$(s).addEventListener("change",filter));
 $("#fQ").addEventListener("input",filter);
 document.addEventListener("click",e=>{const pf=e.target.closest(".pf");if(pf&&!e.target.closest("a")){const o=pf.classList.contains("open");document.querySelectorAll(".pf.open").forEach(x=>x.classList.remove("open"));if(!o)pf.classList.add("open");return}const b=e.target.closest(".tg");if(!b)return;const c=b.closest(".sp");c.classList.toggle("open");b.textContent=c.classList.contains("open")?(EN?"Less":"收起"):(EN?"More":"展开")});
 window.addEventListener("hashchange",route);

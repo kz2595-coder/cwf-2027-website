@@ -14,3 +14,8 @@ Columbia SIPA China and the World Forum 2027 官网（中英双语）。
 
 ## 本地预览
 在本目录运行 `python3 -m http.server`，打开 http://localhost:8000 （直接双击 index.html 读不到 CSV）。
+
+## 嘉宾照片
+- 照片在 `images/speakers/`，文件名对应 `speakers.csv` 中的行号（从 00 开始），并填在 `photo` 列。
+- 每张照片的原始来源见 `data/photo-sources.csv`。照片版权归原网站或摄影师，正式发布前建议与嘉宾确认授权。
+- 没有照片的嘉宾会显示姓名卡片。补照片：放进 `images/speakers/`，再在 `photo` 列填上路径。
