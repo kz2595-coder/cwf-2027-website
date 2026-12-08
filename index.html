@@ -75,6 +75,14 @@ a{text-underline-offset:3px}
 .alt .pc{background:var(--bg)}
 .pc svg{width:56px;height:56px;margin-bottom:14px}
 .pc p{color:var(--soft);font-size:15px;margin:0}
+.pc h3{color:var(--ink)}
+.center .wrap{text-align:center;max-width:1040px}
+.center p{margin-inline:auto}
+.center .theme-t{max-width:24em;margin-inline:auto}
+.center .more{justify-content:center}
+.dark .pc{background:rgba(244,239,229,.06);border-color:rgba(244,239,229,.22);text-align:center;padding:30px 26px}
+.dark .pc h3{color:#F4EFE5}.dark .pc p{color:#C9D1DD}
+.dark .pc svg{color:#E9A9B7!important;display:block;margin:0 auto 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:24px}
 .sp{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:8px}
 .alt .sp{background:var(--bg)}
@@ -146,7 +154,7 @@ footer .fcol a:hover .chev{transform:translateX(3px)}
 .det svg{width:20px;height:20px;color:#E34A41;flex:none}
 .socs{grid-column:1/-1;display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-top:8px}
 .soc{width:56px;height:56px;border-radius:50%;border:1.5px solid rgba(244,239,229,.75);display:grid;place-items:center;color:#F4EFE5;transition:background .2s,color .2s}
-.soc:hover{background:#F4EFE5;color:#1B2D4F}
+a.soc{text-decoration:none}.soc:hover{background:#F4EFE5;color:#1B2D4F}
 .soc svg{width:22px;height:22px}
 .copy{grid-column:1/-1;text-align:center;color:#AEB8C7;font-size:13px;margin:0 auto}
 @media(max-width:860px){.fwrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fbrand{grid-column:1/-1}}
@@ -193,7 +201,7 @@ footer .fcol a:hover .chev{transform:translateX(3px)}
     </div>
   </div></section>
 
-  <section class="band dark"><div class="wrap">
+  <section class="band dark center"><div class="wrap">
     <h2><span class="zh">今年主题</span><span class="en">This Year's Theme</span></h2>
     <div class="theme-t"><span class="zh">中国、世界与身处其间的我们：重构新一代青年的时代定位</span><span class="en">China, the World, and Those in Between: Rethinking Our Place as the Global Generation</span></div>
     <p class="zh">我们是成长于高速全球化中的一代。过去几十年，中国与世界以前所未有的模式相互塑造：地缘政治竞争正在重塑着国际交流与人才流动的边界；经济增长的不确定性冲击着传统的职业发展路径；人工智能的迅速发展则在重新定义沟通、劳动与价值创造。中国与世界依然紧密相连，但连接的方式与条件正在被改写。这给青年们造就了许多新的机会，也让习以为常的观念、经验与发展路径面临全新的考验。</p>
@@ -243,7 +251,7 @@ footer .fcol a:hover .chev{transform:translateX(3px)}
       </div>
     </div>
   </div></section>
-  <section class="band dark"><div class="wrap">
+  <section class="band dark center"><div class="wrap">
     <h2><span class="zh">关于 CWF 2027</span><span class="en">About CWF 2027</span></h2>
     <div class="theme-t"><span class="zh">中国、世界与身处其间的我们：重构新一代青年的时代定位</span><span class="en">China, the World, and Those in Between: Rethinking Our Place as the Global Generation</span></div>
     <div class="zh">
@@ -326,7 +334,7 @@ footer .fcol a:hover .chev{transform:translateX(3px)}
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 7.5 12 13l7.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="zh">邮箱待补充</span><span class="en">Email TBD</span></li>
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4C5.4 4 2 6.8 2 10.2c0 1.9 1 3.6 2.7 4.7L4 17.5l2.9-1.5c.8.2 1.7.4 2.6.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17 10.4c-3.3 0-5.9 2.2-5.9 4.9s2.6 4.9 5.9 4.9c.7 0 1.4-.1 2-.3l2.3 1.2-.6-2c1.3-.9 2.2-2.3 2.2-3.8 0-2.7-2.6-4.9-5.9-4.9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="zh">公众号待补充</span><span class="en">WeChat TBD</span></li>
   </ul></div>
-  <div class="socs"><span class="soc" role="img" aria-label="WeChat（待补充）" title="微信公众号：待补充 / WeChat: TBD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4C5.4 4 2 6.8 2 10.2c0 1.9 1 3.6 2.7 4.7L4 17.5l2.9-1.5c.8.2 1.7.4 2.6.4h.5a5.6 5.6 0 0 1-.2-1.5c0-3.4 3.2-6.1 7.2-6.1h.4C16.6 6.1 13.4 4 9.5 4Zm-2.6 4.4a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Zm5.2 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8ZM17 10.4c-3.3 0-5.9 2.2-5.9 4.9s2.6 4.9 5.9 4.9c.7 0 1.4-.1 2-.3l2.3 1.2-.6-2c1.3-.9 2.2-2.3 2.2-3.8 0-2.7-2.6-4.9-5.9-4.9Zm-2 3.7a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Zm4 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z" fill="currentColor"/></svg></span><span class="soc" role="img" aria-label="LinkedIn（待补充）" title="领英：待补充 / LinkedIn: TBD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h3v10H5zM6.5 4.5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5ZM10 9h2.9v1.4c.4-.8 1.4-1.6 3-1.6 3.1 0 3.6 2 3.6 4.7V19h-3v-4.8c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5V19h-3z" fill="currentColor"/></svg></span><span class="soc" role="img" aria-label="Instagram（待补充）" title="Instagram：待补充 / Instagram: TBD"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.8" cy="7.2" r="1.1" fill="currentColor"/></svg></span><span class="soc" role="img" aria-label="Email（待补充）" title="邮箱：待补充 / Email: TBD"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 7.5 12 13l7.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></div>
+  <div class="socs"><span class="soc" role="img" aria-label="WeChat（待补充）" title="微信公众号：待补充 / WeChat: TBD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 4C5.4 4 2 6.8 2 10.2c0 1.9 1 3.6 2.7 4.7L4 17.5l2.9-1.5c.8.2 1.7.4 2.6.4h.5a5.6 5.6 0 0 1-.2-1.5c0-3.4 3.2-6.1 7.2-6.1h.4C16.6 6.1 13.4 4 9.5 4Zm-2.6 4.4a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8Zm5.2 0a.9.9 0 1 1 0-1.8.9.9 0 0 1 0 1.8ZM17 10.4c-3.3 0-5.9 2.2-5.9 4.9s2.6 4.9 5.9 4.9c.7 0 1.4-.1 2-.3l2.3 1.2-.6-2c1.3-.9 2.2-2.3 2.2-3.8 0-2.7-2.6-4.9-5.9-4.9Zm-2 3.7a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Zm4 0a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z" fill="currentColor"/></svg></span><span class="soc" role="img" aria-label="LinkedIn（待补充）" title="领英：待补充 / LinkedIn: TBD"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h3v10H5zM6.5 4.5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5ZM10 9h2.9v1.4c.4-.8 1.4-1.6 3-1.6 3.1 0 3.6 2 3.6 4.7V19h-3v-4.8c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5V19h-3z" fill="currentColor"/></svg></span><a class="soc" href="https://www.instagram.com/sipa_gci" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.8" cy="7.2" r="1.1" fill="currentColor"/></svg></a><span class="soc" role="img" aria-label="Email（待补充）" title="邮箱：待补充 / Email: TBD"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="6" width="17" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 7.5 12 13l7.5-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></div>
   <p class="copy"><span class="zh">© 2027 哥伦比亚大学国际与公共事务学院中国与世界论坛 · 保留所有权利</span><span class="en">© 2027 Columbia SIPA China and the World Forum · All rights reserved</span></p>
 </div></footer>
 
