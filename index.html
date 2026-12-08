@@ -30,16 +30,21 @@ html.en .zh,html:not(.en) .en{display:none!important}
 .dark{background:var(--navy);color:var(--cream)}.dark a{color:#F2C6D0}.dark p{color:#DDE2EA}
 html{scroll-padding-top:72px}
 /* nav */
-header{position:sticky;top:0;z-index:10;background:var(--navy);color:var(--cream)}
-.nav{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
-.logo{font:700 20px "Noto Serif SC",serif;color:var(--cream);text-decoration:none;margin-right:auto;letter-spacing:.02em}
-.logo b{color:#E9A9B7;font-weight:700}
-.nav nav{display:flex;flex-wrap:wrap;gap:2px}
-.nav nav a{color:var(--cream);text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px}
-.nav nav a[aria-current]{background:rgba(244,239,229,.14)}
-.nav nav a:hover{background:rgba(244,239,229,.08)}
-.lang{border:1px solid rgba(244,239,229,.5);background:none;color:var(--cream);border-radius:20px;padding:8px 14px;min-height:40px;font:500 14px inherit;cursor:pointer}
-button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #E9A9B7;outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:#fff;color:#1B2D4F;border-bottom:1px solid rgba(27,45,79,.1)}
+.nav{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{margin-right:auto;display:block;line-height:0}
+.logo img{height:52px;width:auto}
+.nav nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.nav nav a{color:#1B2D4F;text-decoration:none;padding:10px 2px;font-size:16px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.nav nav a[aria-current]{border-color:#781D35}
+.nav nav a:hover{color:#781D35}
+.lang{border:0;background:none;color:#1B2D4F;padding:8px 4px;min-height:40px;font:500 16px inherit;cursor:pointer}
+.lang:hover{color:#781D35}
+.hsoc{display:flex;gap:14px;align-items:center}
+.hsoc a{color:#1B2D4F;display:grid;place-items:center;width:32px;height:32px}
+.hsoc a:hover{color:#781D35}
+.hsoc svg{width:24px;height:24px}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #C51D38;outline-offset:2px}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .kicker{color:var(--acc);font-weight:700;margin-bottom:10px;font-size:15px}
@@ -54,6 +59,12 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .globe .btn.s{color:#F4EFE5;border-color:#F4EFE5}
 .globe .btn.p{background:#C51D38;border-color:#C51D38}
 .spacer{min-height:1px}
+.hbig{min-height:calc(100vh - 77px);align-items:flex-end;padding-bottom:clamp(48px,8vh,96px)}
+.hbig .hero{grid-template-columns:minmax(0,1fr)}
+.hbig h1{font:700 clamp(42px,6.6vw,92px)/1.08 "Noto Sans SC",system-ui,sans-serif;letter-spacing:-.01em;max-width:14em;margin-bottom:.3em}
+.hbig .sub{font:500 clamp(18px,2.2vw,26px)/1.4 "Noto Sans SC",sans-serif;color:#E9EDF3;margin-bottom:28px}
+.shade{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(15,26,46,.88),rgba(15,26,46,.35) 45%,transparent 75%);pointer-events:none}
+.globe>.wrap{z-index:2}
 .phead{min-height:min(46vh,420px)}.phead h1{font-size:clamp(36px,5.4vw,56px)}.phead .sub{font:600 clamp(17px,2vw,21px)/1.45 "Noto Serif SC",serif;color:#DDE2EA;max-width:40ch;margin:0}
 /* sections */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,64px)}
@@ -140,6 +151,7 @@ a{text-underline-offset:3px}
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
 footer{background:#1B2D4F;color:#DDE2EA;padding:clamp(44px,6vw,80px) max(5vw,16px) 28px;font-size:15px;border-top:4px solid #781D35}
 .fwrap{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:36px clamp(24px,5vw,72px)}
+.host{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:13px;color:#AEB8C7}.host img{height:44px;width:auto;background:#fff;border-radius:6px;padding:6px 10px}
 .fbrand p{color:#C9D1DD;max-width:44ch;margin-top:20px}
 .wm{display:flex;align-items:center;gap:14px;font-family:"Noto Serif SC",serif;font-weight:700;color:#E34A41;line-height:1.02}
 .wm-cn{font-size:30px;white-space:nowrap;letter-spacing:.04em;padding-right:14px;border-right:2px solid rgba(227,74,65,.5)}
@@ -161,12 +173,12 @@ a.soc{text-decoration:none}.soc:hover{background:#F4EFE5;color:#1B2D4F}
 @media(max-width:520px){.fwrap{grid-template-columns:minmax(0,1fr)}.soc{width:48px;height:48px}}
 .page{display:none}.page.on{display:block}
 @media(max-width:860px){.cards3{grid-template-columns:minmax(0,1fr)}.split,.contact{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.spacer{display:none}.globe>.wrap{background:rgba(27,45,79,.55);padding:18px;border-radius:10px}.nav nav a{padding:8px 9px;font-size:14px}}
+@media(max-width:600px){.logo img{height:38px}.hsoc{display:none}.hbig{min-height:78vh}.hero{grid-template-columns:minmax(0,1fr)}.spacer{display:none}.globe>.wrap{background:rgba(27,45,79,.55);padding:18px;border-radius:10px}.nav nav a{padding:8px 9px;font-size:14px}}
 </style>
 </head>
 <body>
 <header><div class="nav">
-  <a class="logo" href="#home">CWF <b>2027</b></a>
+  <a class="logo" href="#home" aria-label="CWF 2027"><img src="images/logo-cwf.png" alt="Columbia University SIPA China and the World Forum 哥伦比亚中国与世界论坛" width="730" height="150"></a>
   <nav id="menu">
     <a href="#home"><span class="zh">首页</span><span class="en">Home</span></a>
     <a href="#about"><span class="zh">关于我们</span><span class="en">About</span></a>
@@ -174,12 +186,13 @@ a.soc{text-decoration:none}.soc:hover{background:#F4EFE5;color:#1B2D4F}
     <a href="#support"><span class="zh">如何资助</span><span class="en">Support Us</span></a>
   </nav>
   <button class="lang" id="lang" type="button" aria-label="Switch language"><span class="zh">EN</span><span class="en">中文</span></button>
+  <div class="hsoc"><a href="https://www.instagram.com/sipa_gci" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.8" cy="7.2" r="1.1" fill="currentColor"/></svg></a><a href="https://www.linkedin.com/company/sipagci/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h3v10H5zM6.5 4.5a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5ZM10 9h2.9v1.4c.4-.8 1.4-1.6 3-1.6 3.1 0 3.6 2 3.6 4.7V19h-3v-4.8c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5V19h-3z" fill="currentColor"/></svg></a><a href="https://xhslink.cn/o/8Z3VWGpQl8Q" target="_blank" rel="noopener" aria-label="小红书 Xiaohongshu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="12" y="15.2" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="7.4" fill="currentColor">RED</text></svg></a></div>
 </div></header>
 
 <main>
 <!-- ============ HOME ============ -->
 <div class="page" id="p-home">
-  <section class="band globe" id="heroBg"><div class="wrap hero">
+  <section class="band globe hbig" id="heroBg"><div class="shade" aria-hidden="true"></div><div class="wrap hero">
     <div>
       <h1><span class="zh">中国、世界与身处其间的我们</span><span class="en">China, the World, and Those in Between</span></h1>
       <p class="sub"><span class="zh">重构新一代青年的时代定位</span><span class="en">Rethinking Our Place as the Global Generation</span></p>
@@ -187,9 +200,7 @@ a.soc{text-decoration:none}.soc:hover{background:#F4EFE5;color:#1B2D4F}
         <a class="btn p" href="#about"><span class="zh">了解论坛</span><span class="en">About the Forum</span></a>
         <a class="btn s" href="#support"><span class="zh">成为合作伙伴</span><span class="en">Become a Partner</span></a>
       </div>
-      <p class="org"><span class="zh">哥伦比亚大学国际与公共事务学院中国与世界论坛</span><span class="en">Columbia SIPA China and the World Forum</span></p>
     </div>
-    <div class="spacer" aria-hidden="true"></div>
   </div></section>
 
   <section class="band alt"><div class="wrap split">
@@ -324,6 +335,7 @@ a.soc{text-decoration:none}.soc:hover{background:#F4EFE5;color:#1B2D4F}
     <div class="wm"><span class="wm-cn"><span class="zh">中国<br>与世界</span><span class="en">China &amp;<br>the World</span></span><span class="wm-en">CWF<br>2027</span></div>
     <p class="zh">哥伦比亚大学国际与公共事务学院中国与世界论坛，由 SIPA 中国学生发起，是以新一代青年为核心的跨代际、跨文化、跨领域对话平台。</p>
     <p class="en">The Columbia SIPA China and the World Forum is a platform for dialogue across generations, cultures, and disciplines, founded by Chinese students at Columbia SIPA.</p>
+    <div class="host"><span><span class="zh">主办</span><span class="en">Hosted by</span></span><img src="images/logo-gci.png" alt="Greater China Initiative 哥大国际事务中国学社" width="902" height="150" loading="lazy"></div>
   </div>
   <nav class="fcol" aria-label="Footer"><h2><span class="zh">更多信息</span><span class="en">More info</span></h2><ul>
     <li><a href="#home"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="zh">首页</span><span class="en">Home</span></a></li><li><a href="#about"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="zh">关于我们</span><span class="en">About</span></a></li><li><a href="#speakers"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="zh">往届嘉宾</span><span class="en">Past Speakers</span></a></li><li><a href="#support"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="zh">如何资助</span><span class="en">Support Us</span></a></li>
