@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CWF 2027</title>
-<meta name="claude:search" content="Bilingual website for the Columbia SIPA China and the World Forum 2027 (CWF 2027). Visitors read about the forum and this year's theme, browse past speakers with filters by year, region and panel, and see how to sponsor or partner. Navy, burgundy and cream design with a two-circle hero drawing; a conference or student forum site.">
+<meta name="claude:search" content="Bilingual website for the Columbia SIPA China and the World Forum 2027 (CWF 2027). Visitors read about the forum and this year's theme, browse past speakers with filters by year, region and panel, and see how to sponsor or partner. Navy, burgundy and cream design with an animated 3D globe hero background; a conference or student forum site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
@@ -48,10 +48,12 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:700;border:2px solid var(--wine)}
 .btn.p{background:var(--wine);color:#fff}.btn.s{color:var(--acc)}
 .dark .btn.s{color:var(--cream);border-color:var(--cream)}
-.art{width:100%;max-width:560px;justify-self:center;aspect-ratio:1/0.86}
-.art svg{width:100%;height:100%;display:block}
-@media(prefers-reduced-motion:no-preference){.dot{animation:drift 6s ease-in-out infinite alternate}.dot:nth-child(2n){animation-duration:8s}}
-@keyframes drift{to{transform:translate(4px,-6px)}}
+.globe{position:relative;background:#1B2D4F;color:#F4EFE5;min-height:min(82vh,760px);display:flex;align-items:center;overflow:hidden}
+.globe>.wrap{position:relative;z-index:1;width:100%}
+.globe .kicker{color:#E9A9B7}.globe .sub{color:#DDE2EA}.globe h1{text-shadow:0 2px 18px rgba(15,26,46,.7)}
+.globe .btn.s{color:#F4EFE5;border-color:#F4EFE5}
+.globe .btn.p{background:#C51D38;border-color:#C51D38}
+.spacer{min-height:1px}
 /* sections */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,64px)}
 .more{font-weight:700;text-decoration:none}
@@ -97,7 +99,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-bet
 footer a{color:#F4EFE5}footer b{color:#F4EFE5;font:700 18px "Noto Serif SC",serif}
 .page{display:none}.page.on{display:block}
 @media(max-width:860px){.cards3{grid-template-columns:minmax(0,1fr)}.split,.contact{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.art{max-width:420px}.nav nav a{padding:8px 9px;font-size:14px}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.spacer{display:none}.globe>.wrap{background:rgba(27,45,79,.55);padding:18px;border-radius:10px}.nav nav a{padding:8px 9px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -115,7 +117,7 @@ footer a{color:#F4EFE5}footer b{color:#F4EFE5;font:700 18px "Noto Serif SC",seri
 <main>
 <!-- ============ HOME ============ -->
 <div class="page" id="p-home">
-  <section class="band"><div class="wrap hero">
+  <section class="band globe" id="heroBg"><div class="wrap hero">
     <div>
       <div class="kicker"><span class="zh">哥伦比亚大学国际与公共事务学院 · 中国与世界论坛</span><span class="en">Columbia SIPA · China and the World Forum</span></div>
       <h1><span class="zh">中国、世界与身处其间的我们</span><span class="en">China, the World, and Those in Between</span></h1>
@@ -125,30 +127,7 @@ footer a{color:#F4EFE5}footer b{color:#F4EFE5;font:700 18px "Noto Serif SC",seri
         <a class="btn s" href="#support"><span class="zh">成为合作伙伴</span><span class="en">Become a Partner</span></a>
       </div>
     </div>
-    <div class="art" aria-hidden="true"><svg viewBox="0 0 560 480">
-      <defs>
-        <radialGradient id="gA" cx=".35" cy=".35"><stop offset="0" stop-color="#2C4470"/><stop offset="1" stop-color="#1B2D4F"/></radialGradient>
-        <radialGradient id="gB" cx=".65" cy=".35"><stop offset="0" stop-color="#9A2C49"/><stop offset="1" stop-color="#781D35"/></radialGradient>
-        <clipPath id="cA"><circle cx="205" cy="230" r="170"/></clipPath>
-      </defs>
-      <ellipse cx="280" cy="440" rx="230" ry="18" fill="#1B2D4F" opacity=".12"/>
-      <circle cx="205" cy="230" r="170" fill="url(#gA)"/>
-      <circle cx="355" cy="230" r="170" fill="url(#gB)"/>
-      <circle cx="355" cy="230" r="170" fill="#F4EFE5" clip-path="url(#cA)"/>
-      <g fill="none" stroke="#F4EFE5" stroke-opacity=".22" stroke-width="1.2">
-        <ellipse cx="205" cy="230" rx="70" ry="170"/><ellipse cx="205" cy="230" rx="130" ry="170"/><path d="M35 230h170M60 150h120M60 310h120"/>
-        <ellipse cx="355" cy="230" rx="70" ry="170"/><ellipse cx="355" cy="230" rx="130" ry="170"/><path d="M355 230h170M380 150h120M380 310h120"/>
-      </g>
-      <circle cx="205" cy="230" r="170" fill="none" stroke="#C7B9AC" stroke-width="2"/>
-      <circle cx="355" cy="230" r="170" fill="none" stroke="#C7B9AC" stroke-width="2"/>
-      <g id="ppl"></g>
-      <text x="120" y="236" fill="#F4EFE5" font-family="Noto Serif SC,serif" font-size="26" font-weight="700" text-anchor="middle">中国</text>
-      <text x="120" y="262" fill="#C7B9AC" font-family="Noto Sans SC,sans-serif" font-size="14" text-anchor="middle">China</text>
-      <text x="442" y="236" fill="#F4EFE5" font-family="Noto Serif SC,serif" font-size="26" font-weight="700" text-anchor="middle">世界</text>
-      <text x="442" y="262" fill="#E9C9D0" font-family="Noto Sans SC,sans-serif" font-size="14" text-anchor="middle">The World</text>
-      <text x="280" y="138" fill="#781D35" font-family="Noto Serif SC,serif" font-size="18" font-weight="700" text-anchor="middle">我们</text>
-      <text x="280" y="356" fill="#1B2D4F" font-family="Noto Sans SC,sans-serif" font-size="12" text-anchor="middle">Those in Between</text>
-    </svg></div>
+    <div class="spacer" aria-hidden="true"></div>
   </div></section>
 
   <section class="band alt"><div class="wrap split">
@@ -334,17 +313,22 @@ function setLang(en){EN=en;document.documentElement.classList.toggle("en",en);do
 function route(){const id=(location.hash||"#home").slice(1);const pg=document.getElementById("p-"+id)?id:"home";
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id=="p-"+pg));
  document.querySelectorAll("#menu a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")=="#"+pg));
- window.scrollTo(0,0)}
+ window.scrollTo(0,0);if(pg=="home")globe()}
+let V=null,loading=false;
+function load(srcs){return new Promise((ok,no)=>{const t=i=>{if(i>=srcs.length)return no();const e=document.createElement("script");e.src=srcs[i];e.onload=ok;e.onerror=()=>{e.remove();t(i+1)};document.head.appendChild(e)};t(0)})}
+function globe(){
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ if(V){V.resize();return}if(loading)return;loading=true;
+ load(["https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js","https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"])
+ .then(()=>load(["https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.globe.min.js","https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.globe.min.js"]))
+ .then(()=>{try{V=VANTA.GLOBE({el:"#heroBg",mouseControls:true,touchControls:true,gyroControls:false,minHeight:200,minWidth:200,scale:1,scaleMobile:1,size:1,backgroundColor:0x1B2D4F,color:0xC51D38,color2:0xF4EFE5})}catch(e){}})
+ .catch(()=>{}).finally(()=>{loading=false})}
 
 $("#lang").addEventListener("click",()=>setLang(!EN));
 ["#fEv","#fRg","#fPn"].forEach(s=>$(s).addEventListener("change",filter));
 $("#fQ").addEventListener("input",filter);
 document.addEventListener("click",e=>{const b=e.target.closest(".tg");if(!b)return;const c=b.closest(".sp");c.classList.toggle("open");b.textContent=c.classList.contains("open")?(EN?"Less":"收起"):(EN?"More":"展开")});
 window.addEventListener("hashchange",route);
-
-// people in the lens
-const ppl=[[262,170],[298,178],[280,205],[250,222],[312,214],[268,248],[298,250],[255,282],[305,286],[280,312],[282,276],[240,256],[320,246]];
-document.getElementById("ppl").innerHTML=ppl.map(([x,y],i)=>`<g class="dot"><circle cx="${x}" cy="${y}" r="${i%3?6:8}" fill="${i%2?"#781D35":"#1B2D4F"}"/><circle cx="${x-2}" cy="${y-2}" r="2" fill="#fff" opacity=".35"/></g>`).join("");
 
 let saved="zh";try{saved=localStorage.getItem("cwf-lang")||"zh"}catch(e){}
 route();setLang(saved=="en");
