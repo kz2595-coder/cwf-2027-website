@@ -5,7 +5,7 @@ frontend:
       commands:
         - echo "Static site, no build step"
   artifacts:
-    baseDirectory: /
+    baseDirectory: .
     files:
       - 'index.html'
       - 'data/**/*'
