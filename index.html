@@ -54,6 +54,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .globe .btn.s{color:#F4EFE5;border-color:#F4EFE5}
 .globe .btn.p{background:#C51D38;border-color:#C51D38}
 .spacer{min-height:1px}
+.phead{min-height:min(46vh,420px)}.phead h1{font-size:clamp(36px,5.4vw,56px)}.phead .sub{font:600 clamp(17px,2vw,21px)/1.45 "Noto Serif SC",serif;color:#DDE2EA;max-width:40ch;margin:0}
 /* sections */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,64px)}
 .more{font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
@@ -225,8 +226,12 @@ footer .fcol a:hover .chev{transform:translateX(3px)}
 
 <!-- ============ ABOUT ============ -->
 <div class="page" id="p-about">
+  <section class="band globe phead" id="hd-about"><div class="wrap">
+    <h1><span class="zh">关于 CWF</span><span class="en">About CWF</span></h1>
+    <p class="sub"><span class="zh">跨代际、跨文化、跨领域的对话平台</span><span class="en">Dialogue across generations, cultures, and disciplines</span></p>
+  </div></section>
   <section class="band"><div class="wrap split">
-    <div><h1><span class="zh">关于 CWF</span><span class="en">About CWF</span></h1></div>
+    <div><h2><span class="zh">我们是谁</span><span class="en">Who we are</span></h2></div>
     <div>
       <div class="zh">
         <p>哥伦比亚大学国际与公共事务学院中国与世界论坛（Columbia SIPA China and the World Forum, 简称CWF）是一个由SIPA 中国学生发起并主导的跨界对话平台。我们依托 SIPA 在国际事务与公共政策领域的积淀和纽约独特的全球区位，致力于搭建哥大及大纽约地区中国青年与世界各地学者、行业领袖和各界代表之间的对话桥梁。</p>
@@ -255,11 +260,12 @@ footer .fcol a:hover .chev{transform:translateX(3px)}
 
 <!-- ============ SPEAKERS ============ -->
 <div class="page" id="p-speakers">
-  <section class="band"><div class="wrap">
+  <section class="band globe phead" id="hd-speakers"><div class="wrap">
     <h1><span class="zh">往届嘉宾</span><span class="en">Past Speakers</span></h1>
-    <p class="zh">历届论坛的演讲嘉宾与主持人。</p>
-    <p class="en">Speakers and moderators from past forums. Titles are listed in Chinese for now.</p>
-    <h2 style="margin-top:28px;font-size:24px"><span class="zh">精选嘉宾</span><span class="en">Notable Speakers</span></h2>
+    <p class="sub"><span class="zh">历届论坛的演讲嘉宾与主持人</span><span class="en">Speakers and moderators from past forums</span></p>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2 style="font-size:24px"><span class="zh">精选嘉宾</span><span class="en">Notable Speakers</span></h2>
     <div class="pg" id="notable"></div>
   </div></section>
   <section class="band alt"><div class="wrap">
@@ -276,8 +282,11 @@ footer .fcol a:hover .chev{transform:translateX(3px)}
 
 <!-- ============ SUPPORT ============ -->
 <div class="page" id="p-support">
-  <section class="band"><div class="wrap">
+  <section class="band globe phead" id="hd-support"><div class="wrap">
     <h1><span class="zh">如何资助</span><span class="en">Support CWF 2027</span></h1>
+    <p class="sub"><span class="zh">与我们一起，为中国与世界之间的对话贡献青年力量</span><span class="en">Help a new generation shape the dialogue between China and the world</span></p>
+  </div></section>
+  <section class="band"><div class="wrap">
     <p class="zh">CWF 由 SIPA 中国学生发起并主导。你的支持将帮助我们把来自中国与世界各地的学者、行业领袖和青年带到同一场对话中。</p>
     <p class="en">CWF is founded and led by Chinese students at Columbia SIPA. Your support helps us bring scholars, industry leaders, and young voices from China and around the world into the same conversation.</p>
     <h2 style="margin-top:32px;font-size:24px"><span class="zh">为什么支持 CWF</span><span class="en">Why support CWF</span></h2>
@@ -381,16 +390,21 @@ function setLang(en){EN=en;document.documentElement.classList.toggle("en",en);do
 function route(){const id=(location.hash||"#home").slice(1);const pg=document.getElementById("p-"+id)?id:"home";
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id=="p-"+pg));
  document.querySelectorAll("#menu a").forEach(a=>a.toggleAttribute("aria-current",a.getAttribute("href")=="#"+pg));
- window.scrollTo(0,0);if(pg=="home")globe()}
-let V=null,loading=false;
+ window.scrollTo(0,0);fx(pg)}
+let V=null,Vpg=null,libs=null;
 function load(srcs){return new Promise((ok,no)=>{const t=i=>{if(i>=srcs.length)return no();const e=document.createElement("script");e.src=srcs[i];e.onload=ok;e.onerror=()=>{e.remove();t(i+1)};document.head.appendChild(e)};t(0)})}
-function globe(){
+const VB="https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/",VJ="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/";
+function getLibs(){return libs||(libs=load(["https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js","https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"])
+ .then(()=>Promise.all([load([VB+"vanta.globe.min.js",VJ+"vanta.globe.min.js"]),load([VB+"vanta.halo.min.js",VJ+"vanta.halo.min.js"])])))}
+function fx(pg){
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
- if(V){V.resize();return}if(loading)return;loading=true;
- load(["https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js","https://cdn.jsdelivr.net/npm/three@0.134.0/build/three.min.js"])
- .then(()=>load(["https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.globe.min.js","https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.globe.min.js"]))
- .then(()=>{try{V=VANTA.GLOBE({el:"#heroBg",mouseControls:true,touchControls:true,gyroControls:false,minHeight:200,minWidth:200,scale:1,scaleMobile:1,size:1,backgroundColor:0x1B2D4F,color:0xC51D38,color2:0xF4EFE5})}catch(e){}})
- .catch(()=>{}).finally(()=>{loading=false})}
+ if(Vpg===pg&&V){V.resize();return}
+ getLibs().then(()=>{const cur=(location.hash||"#home").slice(1)||"home";if(cur!==pg&&!(pg=="home"&&!document.getElementById("p-"+cur)))return;
+  try{if(V){V.destroy();V=null}}catch(e){}
+  const base={mouseControls:true,touchControls:true,gyroControls:false,minHeight:200,minWidth:200};
+  try{V=pg=="home"?VANTA.GLOBE({...base,el:"#heroBg",scale:1,scaleMobile:1,size:1,backgroundColor:0x1B2D4F,color:0xC51D38,color2:0xF4EFE5})
+   :VANTA.HALO({...base,el:"#hd-"+pg,backgroundColor:0x1B2D4F,baseColor:0x781D35,size:1.2,amplitudeFactor:1,xOffset:.18,yOffset:0});Vpg=pg}catch(e){}
+ }).catch(()=>{})}
 
 $("#lang").addEventListener("click",()=>setLang(!EN));
 ["#fRg","#fPn"].forEach(s=>$(s).addEventListener("change",filter));
