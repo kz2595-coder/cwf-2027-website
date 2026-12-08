@@ -76,13 +76,13 @@ a{text-underline-offset:3px}
 .pc svg{width:56px;height:56px;margin-bottom:14px}
 .pc p{color:var(--soft);font-size:15px;margin:0}
 .pc h3{color:var(--ink)}
-.center .wrap{text-align:center;max-width:1040px}
-.center p{margin-inline:auto}
-.center .theme-t{max-width:24em;margin-inline:auto}
-.center .more{justify-content:center}
-.dark .pc{background:rgba(244,239,229,.06);border-color:rgba(244,239,229,.22);text-align:center;padding:30px 26px}
+.tsplit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px clamp(20px,4vw,64px);align-items:start}
+.tsplit .cards3{grid-column:1/-1}
+.tsplit .theme-t{font-size:clamp(22px,2.4vw,28px);color:#E9C9D0}
+@media(max-width:860px){.tsplit .wrap{grid-template-columns:minmax(0,1fr)}}
+.dark .pc{background:rgba(244,239,229,.06);border-color:rgba(244,239,229,.22);padding:28px 26px}
 .dark .pc h3{color:#F4EFE5}.dark .pc p{color:#C9D1DD}
-.dark .pc svg{color:#E9A9B7!important;display:block;margin:0 auto 14px}
+.dark .pc svg{color:#E9A9B7!important;display:block;margin:0 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:24px}
 .sp{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:8px}
 .alt .sp{background:var(--bg)}
@@ -201,13 +201,13 @@ a.soc{text-decoration:none}.soc:hover{background:#F4EFE5;color:#1B2D4F}
     </div>
   </div></section>
 
-  <section class="band dark center"><div class="wrap">
+  <section class="band dark tsplit"><div class="wrap"><div class="tl">
     <h2><span class="zh">今年主题</span><span class="en">This Year's Theme</span></h2>
-    <div class="theme-t"><span class="zh">中国、世界与身处其间的我们：重构新一代青年的时代定位</span><span class="en">China, the World, and Those in Between: Rethinking Our Place as the Global Generation</span></div>
+    <div class="theme-t"><span class="zh">中国、世界与身处其间的我们：重构新一代青年的时代定位</span><span class="en">China, the World, and Those in Between: Rethinking Our Place as the Global Generation</span></div></div><div class="tr">
     <p class="zh">我们是成长于高速全球化中的一代。过去几十年，中国与世界以前所未有的模式相互塑造：地缘政治竞争正在重塑着国际交流与人才流动的边界；经济增长的不确定性冲击着传统的职业发展路径；人工智能的迅速发展则在重新定义沟通、劳动与价值创造。中国与世界依然紧密相连，但连接的方式与条件正在被改写。这给青年们造就了许多新的机会，也让习以为常的观念、经验与发展路径面临全新的考验。</p>
     <p class="en">We are a generation raised amid rapid globalization. Over the past decades, China and the world have shaped each other in unprecedented ways: geopolitical competition is redrawing the boundaries of international exchange and talent mobility; economic uncertainty is upending traditional career paths; and the rapid rise of artificial intelligence is redefining communication, work, and value creation. China and the world remain closely connected, but the ways and terms of that connection are being rewritten, opening new opportunities for young people while putting familiar ideas, experiences, and paths to the test.</p>
     <a class="more" href="#about" style="color:#F2C6D0"><span class="zh">阅读完整主题</span><span class="en">Read the full theme</span></a>
-  </div></section>
+  </div></div></section>
 
   <section class="band"><div class="wrap">
     <h2><span class="zh">议题</span><span class="en">Panels</span></h2>
@@ -251,9 +251,9 @@ a.soc{text-decoration:none}.soc:hover{background:#F4EFE5;color:#1B2D4F}
       </div>
     </div>
   </div></section>
-  <section class="band dark center"><div class="wrap">
+  <section class="band dark tsplit"><div class="wrap"><div class="tl">
     <h2><span class="zh">关于 CWF 2027</span><span class="en">About CWF 2027</span></h2>
-    <div class="theme-t"><span class="zh">中国、世界与身处其间的我们：重构新一代青年的时代定位</span><span class="en">China, the World, and Those in Between: Rethinking Our Place as the Global Generation</span></div>
+    <div class="theme-t"><span class="zh">中国、世界与身处其间的我们：重构新一代青年的时代定位</span><span class="en">China, the World, and Those in Between: Rethinking Our Place as the Global Generation</span></div></div><div class="tr">
     <div class="zh">
       <p>我们是成长于高速全球化中的一代。过去几十年，中国与世界以前所未有的模式相互塑造：地缘政治竞争正在重塑着国际交流与人才流动的边界；经济增长的不确定性冲击着传统的职业发展路径；人工智能的迅速发展则在重新定义沟通、劳动与价值创造。中国与世界依然紧密相连，但连接的方式与条件正在被改写。这给青年们造就了许多新的机会，也让习以为常的观念、经验与发展路径面临全新的考验。</p>
       <p>2027哥大国际与公共事务学院中国与世界论坛将以新一代青年的视角作为出发点，围绕地缘政治机遇、新时代的沟通与叙事、经济与价值创造三个纬度，展开跨世代，跨领域，跨文化的对话。希望在前辈的经验与新一代的洞察之间建立有效的双向交流，共同思考青年如何在当今的全球化社会中立足，并参与续写中国与世界的未来。</p>
@@ -262,7 +262,7 @@ a.soc{text-decoration:none}.soc:hover{background:#F4EFE5;color:#1B2D4F}
       <p>We are a generation raised amid rapid globalization. Over the past decades, China and the world have shaped each other in unprecedented ways: geopolitical competition is redrawing the boundaries of international exchange and talent mobility; economic uncertainty is upending traditional career paths; and the rapid rise of artificial intelligence is redefining communication, work, and value creation. China and the world remain closely connected, but the ways and terms of that connection are being rewritten, opening new opportunities for young people while putting familiar ideas, experiences, and paths to the test.</p>
       <p>Taking the perspective of a new generation as its starting point, the 2027 Columbia SIPA China and the World Forum will host dialogue across generations, disciplines, and cultures around three dimensions: geopolitical opportunities, communication and narrative in a new era, and economy and value creation. We hope to build genuine two-way exchange between the experience of those who came before and the insights of a new generation, and to think together about how young people can find their footing in today's globalized society and help write the next chapter of China and the world.</p>
     </div>
-    <div class="cards3" id="panels2"></div>
+    </div><div class="cards3" id="panels2"></div>
   </div></section>
 </div>
 
