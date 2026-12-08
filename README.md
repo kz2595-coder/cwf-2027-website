@@ -4,7 +4,7 @@ Columbia SIPA China and the World Forum 2027 官网（中英双语）。
 
 - `index.html`：整个网站（首页 / 关于我们 / 往届嘉宾 / 如何资助），用 `#home` `#about` `#speakers` `#support` 切换页面。
 - `data/speakers.csv`：往届嘉宾名单。改名单只改这个文件，网站自动更新。
-  - 列：region, name, title, bio, panel, event, notable（填 ✅ 即进入精选区）
+  - 列：region, name, title, bio, panel, event, notable（填 ✅ 即进入精选区）, photo（可选，填照片路径如 images/xxx.jpg，精选卡片会显示黑白照片）
 
 ## 待补充
 - 赞助档位名称、金额、权益（目前为占位）

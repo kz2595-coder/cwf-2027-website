@@ -90,6 +90,30 @@ a{text-underline-offset:3px}
 .logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin:24px 0}
 .lg{aspect-ratio:2/1;border:1.5px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:var(--soft);font-size:14px;background:var(--paper)}
 .note{font-size:13px;color:var(--soft)}
+/* portrait cards: reveal on scroll, shutter on hover */
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin-top:24px}
+.pf{position:relative;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:radial-gradient(circle at 85% 12%,rgba(197,29,56,.45),transparent 55%),radial-gradient(circle at 10% 95%,rgba(199,185,172,.18),transparent 50%),#1B2D4F;color:#F4EFE5;cursor:pointer;box-shadow:0 10px 24px -14px rgba(15,26,46,.55)}
+.pf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.pf .face{position:absolute;inset:0;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;background:linear-gradient(transparent 40%,rgba(15,26,46,.85))}
+.pf .face .big{font:700 clamp(24px,2.4vw,30px)/1.15 "Noto Serif SC",serif;text-wrap:balance}
+.pf .face .ev{font-size:13px;color:#E9C9D0;font-variant-numeric:tabular-nums}
+.pf .arc{position:absolute;top:18px;left:20px;width:54px;height:54px;opacity:.5}
+.pf .sh::before,.pf .sh::after{content:"";position:absolute;background:rgba(244,239,229,.96);transition:transform .55s cubic-bezier(.16,1,.3,1)}
+.pf .sh::before{inset:0 50% 0 0;transform:scaleX(0);transform-origin:left}
+.pf .sh::after{inset:0 0 0 50%;transform:scaleX(0);transform-origin:right}
+.pf.v .sh::before{inset:0 0 50% 0;transform:scaleY(0);transform-origin:top}
+.pf.v .sh::after{inset:50% 0 0 0;transform:scaleY(0);transform-origin:bottom}
+.pf .info{position:absolute;inset:0;padding:22px;display:flex;flex-direction:column;justify-content:center;gap:10px;color:#1B2D4F;opacity:0;transform:translateY(8px);transition:opacity .3s ease .12s,transform .45s cubic-bezier(.16,1,.3,1) .12s;pointer-events:none}
+.pf .info .n{font:700 22px/1.2 "Noto Serif SC",serif;color:#781D35}
+.pf .info .t{font-size:13.5px;line-height:1.55;color:#33425E;display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.pf .info .pn{font-size:13px;color:#781D35;font-weight:500}
+.pf .info a{color:#781D35;font-weight:700;text-decoration:none;font-size:14px;align-self:flex-start;min-height:32px}
+.pf:is(:hover,:focus-within,.open) .sh::before,.pf:is(:hover,:focus-within,.open) .sh::after{transform:none}
+.pf:is(:hover,:focus-within,.open) .info{opacity:1;transform:none;pointer-events:auto}
+.pf:focus-visible{outline:3px solid #C51D38;outline-offset:3px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .8s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.pf .sh::before,.pf .sh::after,.pf .info{transition:none}}
 /* filters */
 .filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:20px;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
 .filters label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--soft);flex:1 1 160px}
@@ -169,7 +193,7 @@ footer a{color:#F4EFE5}footer b{color:#F4EFE5;font:700 18px "Noto Serif SC",seri
     <h2><span class="zh">嘉宾</span><span class="en">Speakers</span></h2>
     <p class="zh">往届论坛精选嘉宾。CWF 2027 嘉宾确定后将在此公布。</p>
     <p class="en">Notable speakers from past forums. CWF 2027 speakers will be announced here.</p>
-    <div class="grid" id="featured"></div>
+    <div class="pg" id="featured"></div>
     <p style="margin-top:20px"><a class="more" href="#speakers"><span class="zh">查看全部往届嘉宾</span><span class="en">See all past speakers</span></a></p>
   </div></section>
 
@@ -219,7 +243,7 @@ footer a{color:#F4EFE5}footer b{color:#F4EFE5;font:700 18px "Noto Serif SC",seri
     <p class="zh">2019、2021 年 CWF 及 2025 HKS China Forum 的演讲嘉宾与主持人。头衔为嘉宾出席时或最新公开信息。</p>
     <p class="en">Speakers and moderators from CWF 2019, CWF 2021 and the 2025 HKS China Forum. Titles are listed in Chinese for now.</p>
     <h2 style="margin-top:28px;font-size:24px"><span class="zh">精选嘉宾</span><span class="en">Notable Speakers</span></h2>
-    <div class="grid" id="notable"></div>
+    <div class="pg" id="notable"></div>
   </div></section>
   <section class="band alt"><div class="wrap">
     <h2 style="font-size:24px"><span class="zh">全部嘉宾</span><span class="en">All Speakers</span></h2>
@@ -291,19 +315,27 @@ function parseCSV(t){const rows=[];let r=[],f="",q=false;for(let i=0;i<t.length;
  if(f!==""||r.length){r.push(f);rows.push(r)}const h=rows.shift();return rows.map(x=>Object.fromEntries(h.map((k,i)=>[k.trim(),(x[i]||"").trim()])))}
 
 const pc=p=>`<div class="pc"><svg viewBox="0 0 56 56" style="color:var(--acc)">${p.ic}</svg><h3>${EN?p.en:p.zh}</h3><p>${EN?p.den:p.dzh}</p></div>`;
-const card=s=>`<article class="sp"><div class="nm"><span>${esc(s.name)}</span>${s.notable?`<span class="star"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.2 4 13.5l1-4.4-3.4-3 4.5-.5z" fill="currentColor"/></svg>${EN?"Notable":"精选"}</span>`:""}</div>
+const card=s=>`<article class="sp rv"><div class="nm"><span>${esc(s.name)}</span>${s.notable?`<span class="star"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4.1 4.5.5-3.4 3 1 4.4L8 11.2 4 13.5l1-4.4-3.4-3 4.5-.5z" fill="currentColor"/></svg>${EN?"Notable":"精选"}</span>`:""}</div>
  <div class="tt">${esc(s.title)}</div>
  <div class="meta"><span class="chip ev">${esc(s.event)}</span><span class="chip">${esc(s.panel)}</span></div>
  <div class="row"><button type="button" class="tg">${EN?"More":"展开"}</button>${s.bio?`<a class="ext" href="${esc(s.bio)}" target="_blank" rel="noopener">${EN?"Bio":"简介"}</a>`:`<span class="note">${EN?"No bio link":"暂无链接"}</span>`}</div></article>`;
 
+const ARC='<svg class="arc" viewBox="0 0 54 54" aria-hidden="true"><circle cx="20" cy="27" r="17" fill="none" stroke="#F4EFE5" stroke-width="1.5"/><circle cx="34" cy="27" r="17" fill="none" stroke="#E9A9B7" stroke-width="1.5"/></svg>';
+const pcard=(s,i)=>`<article class="pf rv${i%2?" v":""}" tabindex="0" aria-label="${esc(s.name)}">${s.photo?`<img src="${esc(s.photo)}" alt="" loading="lazy">`:ARC}
+ <div class="face"><div class="big">${esc(s.name)}</div><div class="ev">${esc(s.event)}</div></div>
+ <div class="sh" aria-hidden="true"></div>
+ <div class="info"><div class="n">${esc(s.name)}</div><div class="t">${esc(s.title)}</div><div class="pn">${esc(s.panel)}</div>${s.bio?`<a class="ext" href="${esc(s.bio)}" target="_blank" rel="noopener">${EN?"Bio":"简介"}</a>`:""}</div></article>`;
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"}):null;
+function reveal(root){root.querySelectorAll(".rv:not(.in)").forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+"ms";io?io.observe(el):el.classList.add("in")})}
 function opts(el,vals,allLabel,map){const cur=el.value;el.innerHTML=`<option value="">${allLabel}</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(map?(EN?(map[v]||v):v):v)}</option>`).join("");el.value=cur}
 function render(){
  $("#panels").innerHTML=$("#panels2").innerHTML=PANELS.map(pc).join("");
  $("#logos").innerHTML=Array.from({length:6},(_,i)=>`<div class="lg">${EN?"Partner logo":"合作伙伴 Logo"} ${i+1}</div>`).join("");
  $("#tiers").innerHTML=TIERS.map(t=>`<div class="tier"><h3>${EN?t.en:t.zh}</h3><div class="amt">${EN?"Amount TBD":"金额待定"}</div><ul>${t.b.map(b=>`<li>${EN?b[1]:b[0]}</li>`).join("")}</ul></div>`).join("");
  const nb=SP.filter(s=>s.notable);
- $("#featured").innerHTML=nb.slice(0,8).map(card).join("");
- $("#notable").innerHTML=nb.map(card).join("");
+ $("#featured").innerHTML=nb.slice(0,8).map(pcard).join("");
+ $("#notable").innerHTML=nb.map(pcard).join("");
+ reveal($("#featured"));reveal($("#notable"));
  const uniq=k=>[...new Set(SP.map(s=>s[k]).filter(Boolean))];
  opts($("#fEv"),uniq("event"),EN?"All years":"全部届次");
  opts($("#fRg"),uniq("region"),EN?"All regions":"全部地区",RG);
@@ -315,6 +347,7 @@ function filter(){
  const ev=$("#fEv").value,rg=$("#fRg").value,pn=$("#fPn").value,q=$("#fQ").value.trim().toLowerCase();
  const L=SP.filter(s=>(!ev||s.event==ev)&&(!rg||s.region==rg)&&(!pn||s.panel==pn)&&(!q||(s.name+s.title+s.panel).toLowerCase().includes(q)));
  $("#all").innerHTML=L.map(card).join("")||`<p class="note">${EN?"No speakers match.":"没有符合条件的嘉宾。"}</p>`;
+ reveal($("#all"));
  $("#count").textContent=EN?`${L.length} of ${SP.length} speakers`:`共 ${SP.length} 位，显示 ${L.length} 位`;
 }
 function setLang(en){EN=en;document.documentElement.classList.toggle("en",en);document.documentElement.lang=en?"en":"zh-CN";
@@ -336,8 +369,9 @@ function globe(){
 $("#lang").addEventListener("click",()=>setLang(!EN));
 ["#fEv","#fRg","#fPn"].forEach(s=>$(s).addEventListener("change",filter));
 $("#fQ").addEventListener("input",filter);
-document.addEventListener("click",e=>{const b=e.target.closest(".tg");if(!b)return;const c=b.closest(".sp");c.classList.toggle("open");b.textContent=c.classList.contains("open")?(EN?"Less":"收起"):(EN?"More":"展开")});
+document.addEventListener("click",e=>{const pf=e.target.closest(".pf");if(pf&&!e.target.closest("a")){const o=pf.classList.contains("open");document.querySelectorAll(".pf.open").forEach(x=>x.classList.remove("open"));if(!o)pf.classList.add("open");return}const b=e.target.closest(".tg");if(!b)return;const c=b.closest(".sp");c.classList.toggle("open");b.textContent=c.classList.contains("open")?(EN?"Less":"收起"):(EN?"More":"展开")});
 window.addEventListener("hashchange",route);
+document.addEventListener("keydown",e=>{const pf=e.target.closest?.(".pf");if(pf&&(e.key=="Enter"||e.key==" ")&&e.target===pf){e.preventDefault();pf.classList.toggle("open")}});
 
 let saved="zh";try{saved=localStorage.getItem("cwf-lang")||"zh"}catch(e){}
 route();setLang(saved=="en");
